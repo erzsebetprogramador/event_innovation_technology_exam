@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hackathon UNI · Sistema con IA</title>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <h1><i class="fas fa-microchip"></i> Hackathon UNI</h1>
+    </div>
+    <div class="ai-badge">
+      <i class="fas fa-robot"></i> Agente IA · activo
+    </div>
+  </header>
+
+  <div class="container">
+    <aside>
+      <div class="menu-item active"><i class="fas fa-users"></i> Equipos</div>
+      <div class="menu-item"><i class="fas fa-user-tie"></i> Mentores</div>
+      <div class="menu-item"><i class="fas fa-tasks"></i> Desafíos</div>
+      <div class="menu-item"><i class="fas fa-upload"></i> Entregas</div>
+      <div class="menu-item"><i class="fas fa-star"></i> Evaluaciones</div>
+      <div class="section-title">administración</div>
+      <div class="menu-item"><i class="fas fa-chart-line"></i> Reportes IA</div>
+      <div class="menu-item"><i class="fas fa-cog"></i> Configuración</div>
+    </aside>
+
+    <main>
+      <!-- Panel IA -->
+      <div class="ai-panel">
+        <span><i class="fas fa-robot"></i> <strong>Agente IA</strong> · monitoreando equipos, desafíos y entregas</span>
+        <span id="connectionStatus"><i class="fas fa-circle" style="color: #1f8b4c;"></i> Conectado al backend</span>
+      </div>
+
+      <!-- FORMULARIOS -->
+      <div class="grid-2col">
+        <!-- Card: Registrar equipo -->
+        <div class="card">
+          <div class="card-header">
+            <h3><i class="fas fa-user-plus"></i> Registrar equipo</h3>
+            <span class="badge-ai"><i class="fas fa-robot"></i> IA</span>
+          </div>
+          <div class="form-group">
+            <label>Nombre del equipo</label>
+            <input type="text" id="teamName" placeholder="Ej. Innovatech" />
+          </div>
+          <div class="form-group">
+            <label>Integrantes (separados por coma)</label>
+            <input type="text" id="members" placeholder="Ana, Luis, Carla" />
+          </div>
+          <div class="form-group">
+            <label>Categoría</label>
+            <select id="category">
+              <option>IA</option>
+              <option>IoT</option>
+              <option selected>Web</option>
+              <option>Blockchain</option>
+            </select>
+          </div>
+          <div class="flex">
+            <button class="btn btn-primary" id="registerTeamBtn">
+              <i class="fas fa-save"></i> Registrar equipo
+            </button>
+            <button class="btn btn-outline" id="autoAssignMentorBtn">
+              <i class="fas fa-robot"></i> Asignar mentor IA
+            </button>
+          </div>
+          <div id="teamFeedback" class="mt-2 ai-message" style="display: none;"></div>
+        </div>
+
+        <!-- Card: Desafío + entrega -->
+        <div class="card">
+          <div class="card-header">
+            <h3><i class="fas fa-flask"></i> Desafío + entrega</h3>
+            <span class="badge-ai"><i class="fas fa-robot"></i> IA</span>
+          </div>
+          <div class="form-group">
+            <label>Desafío (generado por IA)</label>
+            <select id="challengeSelect">
+              <option>Cargando desafíos...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Nivel de dificultad</label>
+            <select id="difficultySelect">
+              <option>Básico</option>
+              <option selected>Intermedio</option>
+              <option>Avanzado</option>
+            </select>
+          </div>
+          <div class="flex">
+            <button class="btn btn-success" id="generateChallengeBtn">
+              <i class="fas fa-robot"></i> Generar desafío IA
+            </button>
+            <button class="btn btn-primary" id="submitProjectBtn">
+              <i class="fas fa-upload"></i> Simular entrega
+            </button>
+          </div>
+          <div id="deliveryFeedback" class="mt-2 ai-message" style="display: none;"></div>
+        </div>
+      </div>
+
+      <!-- TABLA DE PROYECTOS -->
+      <div class="card">
+        <div class="card-header">
+          <h3><i class="fas fa-clipboard-list"></i> Proyectos entregados</h3>
+          <div><span class="badge-ai"><i class="fas fa-robot"></i> verificación de originalidad</span></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Equipo</th><th>Desafío</th><th>Entrega</th><th>Estado IA</th><th>Evaluación</th></tr>
+            </thead>
+            <tbody id="projectTableBody">
+              <tr><td colspan="5" style="text-align:center;">Cargando datos...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="flex" style="margin-top: 1rem;">
+          <button class="btn btn-outline" id="plagiarismCheckBtn">
+            <i class="fas fa-search"></i> Verificar plagio (IA)
+          </button>
+          <span id="plagiarismResult" style="margin-left: 1rem; font-weight: 500;"></span>
+        </div>
+      </div>
+
+      <!-- HISTORIAL IA -->
+      <div class="card" style="background: #f8fafd;">
+        <div class="card-header">
+          <h3><i class="fas fa-history"></i> Acciones del Agente IA</h3>
+          <span><i class="fas fa-robot"></i> registro de auditoría</span>
+        </div>
+        <ul id="iaLog" style="list-style: none; font-size:0.9rem; max-height:150px; overflow-y:auto;"></ul>
+      </div>
+    </main>
+  </div>
+
+  <!-- Conexión al backend: API_URL se define en script.js -->
+  <script src="script.js"></script>
+</body>
+</html>
